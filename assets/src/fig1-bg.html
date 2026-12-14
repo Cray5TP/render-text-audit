@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:760px;height:430px;padding:30px 36px}
+h3{font:700 22px/1.2 Inter;margin:10px 0 4px} .lead{font:400 14px Inter;color:var(--text-secondary)}
+.g{display:grid;grid-template-columns:130px 1fr;gap:16px 14px;margin-top:22px;align-items:center}
+.l{font:600 14px Inter} .l small{display:block;font:400 11px 'JetBrains Mono';color:var(--text-tertiary)}
+.bs{display:grid;gap:4px} .b{display:flex;align-items:center;gap:8px;height:14px}
+.b i{display:block;height:100%;border-radius:3px;min-width:2px} .b span{font:500 11px 'JetBrains Mono';color:var(--text-secondary)}
+.leg{display:flex;gap:18px;margin-top:20px;font:500 12px 'JetBrains Mono';color:var(--text-secondary)} .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · 10 planted low-contrast pages per background</div>
+<h3>Where DOM-only contrast checks stop working</h3>
+<div class="g" id="g"></div>
+<div class="leg"><span><i style="background:var(--haiku)"></i>render-text-audit</span><span><i style="background:#5a5a5a"></i>computed-style</span><span><i style="background:#8a6d2a"></i>axe-like</span></div>
+</div><script>
+const bg=D.kinds.contrast.by_bg, names={solid:['Solid colour','background-color'],gradient:['Gradient','linear-gradient()'],cssimage:['Photo (CSS)','background-image'],img:['Photo (&lt;img&gt;)','sibling element']};
+const W=330, bar=(v,p,c,x='')=>`<div class="b"><i style="width:${v/p*W}px;background:${c}"></i><span>${v}/${p}${x}</span></div>`;
+document.getElementById('g').innerHTML=Object.keys(names).map(k=>{const b=bg[k];return `<div class="l">${names[k][0]}<small>${names[k][1]}</small></div><div class="bs">${bar(b.caught,b.planted,'var(--haiku)')}${bar(b.computed_style,b.planted,'#5a5a5a')}${bar(b.axe_like,b.planted,'#8a6d2a',b.axe_like_undecided?` · undecided ${b.axe_like_undecided}`:'')}</div>`}).join('');
+</script></body></html>

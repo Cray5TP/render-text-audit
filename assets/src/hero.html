@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+h1{font:800 60px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.stat{padding:34px 36px 30px;position:relative}
+.stat .big{font:700 88px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px;color:var(--haiku)}
+.stat .lbl{font:500 18px/1.4 Inter}
+.bars{margin-top:24px;display:grid;gap:12px}
+.bar{height:14px;border-radius:4px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:5px}
+.row b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:14px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">pip install playwright pillow · render-text-audit</div>
+  <h1>The DOM says <em>fine</em>.<br>The screenshot says<br>it's under a photo.</h1>
+  <p class="sub">Audits a rendered page for text hidden by images, contrast against the pixels actually behind it, clipped text and text-on-text overlap.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:#e5484d"></span>occluded</span>
+    <span class="chip"><span class="dot" style="background:#f5a524"></span>low_contrast</span>
+    <span class="chip"><span class="dot" style="background:#a855f7"></span>clipped</span>
+    <span class="chip"><span class="dot" style="background:#2dd4bf"></span>text_overlap</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow" id="ey"></div>
+  <div class="big" id="big"></div>
+  <div class="lbl">planted defects caught, <span id="fa"></span> false alarms on clean pages</div>
+  <div class="bars" id="bars"></div>
+  <div class="note" id="note"></div>
+</div>
+</div><script>
+const k=D.kinds, c=k.contrast, n=D.n_per_kind;
+const tot=['contrast','occluded','overlap','clipped'].reduce((a,x)=>a+k[x].caught,0);
+document.getElementById('ey').textContent=`synthetic pages · Chromium ${D.chromium.split('.')[0]}`;
+document.getElementById('big').textContent=`${tot}/${4*n}`;
+document.getElementById('fa').textContent=`${k.clean.false_alarm_pages}/${n}`;
+const row=(l,v,col)=>`<div><div class="row"><span>${l}</span><b>${v}/${n}</b></div><div class="bar" style="background:${col};width:${v/n*100}%"></div></div>`;
+document.getElementById('bars').innerHTML=row('low contrast: render-text-audit',c.caught,'var(--haiku)')+row('low contrast: computed-style check',c.computed_style.caught,'var(--text-tertiary)')+row('low contrast: axe-like check',c.axe_like.caught,'var(--text-tertiary)');
+document.getElementById('note').innerHTML=`${n} planted per type, ${n} clean controls. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/run_benchmark.py</span>`;
+</script></body></html>

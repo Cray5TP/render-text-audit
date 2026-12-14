@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:760px;height:430px;padding:30px 36px}
+h3{font:700 22px/1.2 Inter;margin:10px 0 4px} .lead{font:400 14px Inter;color:var(--text-secondary)}
+.g{margin-top:26px;display:grid;gap:16px}
+.r .t{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:5px} .r .t b{color:var(--text-primary);font-weight:500}
+.bar{height:14px;border-radius:4px}
+.foot{margin-top:22px}
+</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · median audit() time per page</div>
+<h3>Cost per page</h3>
+<div class="g" id="g"></div>
+<div class="foot" id="f"></div>
+</div><script>
+const t=D.timing_ms, m=t.by_kind_median, mx=Math.max(...Object.values(m));
+const nm={clean:'clean page',contrast:'low contrast',clipped:'clipped',overlap:'text overlap',occluded:'hidden by image (2 extra screenshots)'};
+document.getElementById('g').innerHTML=Object.keys(nm).map(k=>`<div class="r"><div class="t"><span>${nm[k]}</span><b>${Math.round(m[k])} ms</b></div><div class="bar" style="width:${m[k]/mx*100*5.9}px;background:${k=='occluded'?'var(--sonnet)':'var(--haiku)'}"></div></div>`).join('');
+document.getElementById('f').innerHTML=`<span class="foot" style="font:400 13px 'JetBrains Mono';color:var(--text-tertiary)">all pages: mean ${Math.round(t.mean)} ms · median ${Math.round(t.median)} · p95 ${Math.round(t.p95)} · second pass median ${Math.round(t.second_pass_median)}</span>`;
+</script></body></html>

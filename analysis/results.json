@@ -1,0 +1,201 @@
+{
+ "n_per_kind": 40,
+ "viewport": [
+  800,
+  450
+ ],
+ "kinds": {
+  "contrast": {
+   "pages": 40,
+   "caught": 40,
+   "collateral_pages": 0,
+   "false_alarm_pages": 0,
+   "false_alarm_issues": [],
+   "by_bg": {
+    "solid": {
+     "planted": 10,
+     "caught": 10,
+     "computed_style": 10,
+     "axe_like": 10,
+     "axe_like_undecided": 0
+    },
+    "gradient": {
+     "planted": 10,
+     "caught": 10,
+     "computed_style": 2,
+     "axe_like": 0,
+     "axe_like_undecided": 10
+    },
+    "cssimage": {
+     "planted": 10,
+     "caught": 10,
+     "computed_style": 7,
+     "axe_like": 0,
+     "axe_like_undecided": 10
+    },
+    "img": {
+     "planted": 10,
+     "caught": 10,
+     "computed_style": 4,
+     "axe_like": 0,
+     "axe_like_undecided": 10
+    }
+   },
+   "computed_style": {
+    "caught": 23,
+    "false_alarm_pages": 0
+   },
+   "axe_like": {
+    "caught": 10,
+    "undecided_pages": 30,
+    "false_alarm_pages": 0
+   },
+   "z_order_only": {
+    "caught": 0,
+    "false_alarm_pages": 0
+   },
+   "missed": []
+  },
+  "occluded": {
+   "pages": 40,
+   "caught": 40,
+   "collateral_pages": 0,
+   "false_alarm_pages": 0,
+   "false_alarm_issues": [],
+   "by_bg": {
+    "solid": {
+     "planted": 40,
+     "caught": 40,
+     "computed_style": 0,
+     "axe_like": 0,
+     "axe_like_undecided": 0
+    }
+   },
+   "computed_style": {
+    "caught": 0,
+    "false_alarm_pages": 0
+   },
+   "axe_like": {
+    "caught": 0,
+    "undecided_pages": 0,
+    "false_alarm_pages": 0
+   },
+   "z_order_only": {
+    "caught": 40,
+    "false_alarm_pages": 0
+   },
+   "missed": []
+  },
+  "overlap": {
+   "pages": 40,
+   "caught": 40,
+   "collateral_pages": 0,
+   "false_alarm_pages": 0,
+   "false_alarm_issues": [],
+   "by_bg": {
+    "solid": {
+     "planted": 40,
+     "caught": 40,
+     "computed_style": 0,
+     "axe_like": 0,
+     "axe_like_undecided": 0
+    }
+   },
+   "computed_style": {
+    "caught": 0,
+    "false_alarm_pages": 0
+   },
+   "axe_like": {
+    "caught": 0,
+    "undecided_pages": 0,
+    "false_alarm_pages": 0
+   },
+   "z_order_only": {
+    "caught": 0,
+    "false_alarm_pages": 0
+   },
+   "missed": []
+  },
+  "clipped": {
+   "pages": 40,
+   "caught": 40,
+   "collateral_pages": 0,
+   "false_alarm_pages": 0,
+   "false_alarm_issues": [],
+   "by_bg": {
+    "solid": {
+     "planted": 40,
+     "caught": 40,
+     "computed_style": 0,
+     "axe_like": 0,
+     "axe_like_undecided": 0
+    }
+   },
+   "computed_style": {
+    "caught": 0,
+    "false_alarm_pages": 0
+   },
+   "axe_like": {
+    "caught": 0,
+    "undecided_pages": 0,
+    "false_alarm_pages": 0
+   },
+   "z_order_only": {
+    "caught": 0,
+    "false_alarm_pages": 0
+   },
+   "missed": []
+  },
+  "clean": {
+   "pages": 40,
+   "caught": 0,
+   "collateral_pages": 0,
+   "false_alarm_pages": 0,
+   "false_alarm_issues": [],
+   "by_bg": {},
+   "computed_style": {
+    "caught": 0,
+    "false_alarm_pages": 6
+   },
+   "axe_like": {
+    "caught": 0,
+    "undecided_pages": 15,
+    "false_alarm_pages": 0
+   },
+   "z_order_only": {
+    "caught": 0,
+    "false_alarm_pages": 5
+   },
+   "missed": []
+  }
+ },
+ "timing_ms": {
+  "mean": 72.0,
+  "median": 69.1,
+  "p95": 134.8,
+  "second_pass_median": 73.3,
+  "by_kind_median": {
+   "contrast": 70.2,
+   "occluded": 105.3,
+   "overlap": 57.4,
+   "clipped": 57.0,
+   "clean": 68.9
+  }
+ },
+ "chromium": "156.0.8078.4",
+ "threshold_edge": {
+  "just_below_4.5": {
+   "pages": 40,
+   "flagged": 40
+  },
+  "just_above_4.5": {
+   "pages": 40,
+   "flagged": 0
+  }
+ },
+ "env": {
+  "python": "3.12.8",
+  "playwright": "?",
+  "os": "Windows-11-10.0.26300-SP0"
+ }
+}

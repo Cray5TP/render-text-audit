@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:52px 64px}
+h2{font:700 38px/1.1 Inter;letter-spacing:-.025em;margin:14px 0 8px}
+.lead{font:400 18px Inter;color:var(--text-secondary)}
+.grid{margin-top:30px;display:grid;grid-template-columns:230px 1fr;row-gap:22px;column-gap:24px;align-items:center}
+.lab b{display:block;font:600 19px Inter} .lab span{font:400 13px 'JetBrains Mono';color:var(--text-tertiary)}
+.bs{display:grid;gap:6px}
+.b{display:flex;align-items:center;gap:12px;height:20px}
+.b i{display:block;height:100%;border-radius:4px;min-width:2px}
+.b span{font:500 13px 'JetBrains Mono';color:var(--text-secondary);white-space:nowrap}
+.b span em{font-style:normal;color:var(--text-primary)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.card{padding:18px 22px}
+.card .k{font:700 34px 'JetBrains Mono';letter-spacing:-.03em;margin:6px 0 4px}
+.card .d{font:400 14px/1.45 Inter;color:var(--text-secondary)}
+.leg{display:flex;gap:22px;margin-top:14px;font:500 13px 'JetBrains Mono';color:var(--text-secondary)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+</style></head><body><div class="frame">
+<div class="eyebrow" id="ey"></div>
+<h2>What each check catches on planted defects</h2>
+<div class="lead">One defect per page, 800x450, plus a clean headline. Bar = pages where the planted defect was reported.</div>
+<div class="grid" id="g"></div>
+<div class="cards" id="cards"></div>
+</div><script>
+const k=D.kinds, n=D.n_per_kind, G='var(--haiku)', T='#5a5a5a';
+document.getElementById('ey').textContent=`MEASURED · ${n} planted pages per type · ${n} clean controls · synthetic`;
+const bar=(l,v,col,extra='')=>`<div class="b"><i style="width:${v/n*520}px;background:${col}"></i><span><em>${v}/${n}</em> ${l}${extra}</span></div>`;
+const na=l=>`<div class="b"><span style="color:var(--text-tertiary)">${l}</span></div>`;
+const rows=[
+ ['Low contrast','text vs real background',[bar('render-text-audit',k.contrast.caught,G),bar('computed-style check',k.contrast.computed_style.caught,T,' (partly by luck, see Fig. 1)'),bar('axe-like check',k.contrast.axe_like.caught,T,` · undecided on ${k.contrast.axe_like.undecided_pages}`)]],
+ ['Hidden by an image','z-order + pixel diff',[bar('render-text-audit',k.occluded.caught,G),bar('z-order only',k.occluded.z_order_only.caught,T,` · ${k.clean.z_order_only.false_alarm_pages} false alarms`)]],
+ ['Text on text','ink bands intersect',[bar('render-text-audit',k.overlap.caught,G),na('no colour or z-order check can see this')]],
+ ['Clipped','outside the viewport',[bar('render-text-audit',k.clipped.caught,G),na('no colour or z-order check can see this')]],
+];
+document.getElementById('g').innerHTML=rows.map(r=>`<div class="lab"><b>${r[0]}</b><span>${r[1]}</span></div><div class="bs">${r[2].join('')}</div>`).join('');
+const e=D.threshold_edge, t=D.timing_ms;
+document.getElementById('cards').innerHTML=
+ `<div class="card"><div class="eyebrow">FALSE ALARMS</div><div class="k" style="color:var(--haiku)">${k.clean.false_alarm_pages} / ${n}</div><div class="d">clean pages flagged, including tight stacks, <code>&lt;mark&gt;</code> and a transparent PNG over text.</div></div>`+
+ `<div class="card"><div class="eyebrow">THRESHOLD</div><div class="k" style="color:var(--opus)">${e['just_below_4.5'].flagged}/${n} · ${e['just_above_4.5'].flagged}/${n}</div><div class="d">pages flagged at 3.6-4.4:1 (should be all) and at 4.6-5.6:1 (should be none). Limit is 4.5.</div></div>`+
+ `<div class="card"><div class="eyebrow">COST</div><div class="k" style="color:var(--sonnet)">${Math.round(t.median)} ms</div><div class="d">median per page, p95 ${Math.round(t.p95)} ms (Chromium, 800x450).</div></div>`;
+</script></body></html>

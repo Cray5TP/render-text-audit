@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:760px;height:430px;padding:30px 36px}
+h3{font:700 22px/1.2 Inter;margin:10px 0 4px} .lead{font:400 14px Inter;color:var(--text-secondary)}
+.g{margin-top:26px;display:grid;gap:20px}
+.r .t{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:6px} .r .t b{color:var(--text-primary);font-weight:500}
+.bar{height:16px;border-radius:4px}
+.n{font:400 12px/1.4 Inter;color:var(--text-tertiary);margin-top:4px}
+</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · 40 clean pages</div>
+<h3>Clean pages wrongly flagged</h3>
+<div class="g" id="g"></div>
+</div><script>
+const c=D.kinds.clean, n=D.n_per_kind;
+const rows=[['render-text-audit',c.false_alarm_pages,'var(--haiku)',''],
+ ['computed-style contrast',c.computed_style.false_alarm_pages,'var(--sonnet)','light text on a dark gradient or photo is read as white-on-white'],
+ ['z-order only (no pixel check)',c.z_order_only.false_alarm_pages,'var(--sonnet)','a transparent PNG above the text counts as covering it'],
+ ['axe-like contrast',c.axe_like.false_alarm_pages,'var(--text-tertiary)',`but undecided on ${c.axe_like.undecided_pages} pages (photo / gradient behind the text)`]];
+document.getElementById('g').innerHTML=rows.map(r=>`<div class="r"><div class="t"><span>${r[0]}</span><b>${r[1]}/${n}</b></div><div class="bar" style="width:${r[1]/n*100*3.2}px;background:${r[2]}"></div><div class="n">${r[3]}</div></div>`).join('');
+</script></body></html>

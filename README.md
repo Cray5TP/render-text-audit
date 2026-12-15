@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="The audit outlines four problems on a fictional night-market poster, one by one" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+The demo poster as the browser paints it (left) and after `python -m render_text_audit demo.html --png` (right): the 4 planted problems are outlined on the real pixels. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Reading CSS tells you what the browser was asked to draw, not what a person sees. A headline can pass a computed-colour check and still sit on a photo, behind a sticker, past the edge of the canvas, or on top of another line. If you generate pages or cards from templates and data (posters, slides, social images, emails), those mistakes appear only for some inputs, so a human sees them last.

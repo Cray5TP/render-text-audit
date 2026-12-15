@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="가상의 야시장 포스터에서 문제 네 개가 하나씩 표시되는 모습" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+
+브라우저가 그린 데모 포스터(왼쪽)와 `python -m render_text_audit demo.html --png`를 돌린 뒤(오른쪽)예요. 심어 둔 문제 4개가 실제 픽셀 위에 표시돼요. `python analysis/before_after.py`로 다시 만들어요.
+
 ## 🤔 왜 만들었나요
 
 CSS를 읽으면 브라우저에 무엇을 그리라고 했는지는 알 수 있지만, 사람이 실제로 무엇을 보는지는 알 수 없어요. 제목이 색 대비 검사를 통과해도 사진 위에 얹혀 있거나, 스티커 뒤에 숨거나, 캔버스 밖으로 나가거나, 다른 줄과 겹칠 수 있어요. 포스터·슬라이드·SNS 이미지·메일처럼 템플릿과 데이터로 페이지를 만들면 이런 실수가 일부 입력에서만 나타나서 사람이 가장 늦게 발견해요.

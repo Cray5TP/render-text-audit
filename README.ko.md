@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="DOM은 괜찮다고 하지만 스크린샷에서는 사진 밑에 깔려 있어요. 심어 둔 결함 160개 중 160개 검출, 깨끗한 페이지 오탐 0/40." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="DOM은 괜찮다고 하지만 스크린샷에서는 사진 밑에 깔려 있어요. 심어 둔 결함 160개 중 160개 검출, 깨끗한 페이지 오탐 0/40." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,7 +21,7 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="검사별 검출 결과" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="검사별 검출 결과" width="100%"></p>
 
 > [!NOTE]
 > 페이지가 합성이고 결함도 뚜렷하게 심었기 때문에 160/160은 실제 환경의 재현율이 아니라 동작 확인 수치예요. 비교 대상과 오탐 수가 핵심이에요. [한계](#%EF%B8%8F-한계)를 봐 주세요.
@@ -30,7 +30,7 @@
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="전후 비교" width="100%"></p>
 
 브라우저가 그린 데모 포스터(왼쪽)와 `python -m render_text_audit demo.html --png`를 돌린 뒤(오른쪽)예요. 심어 둔 문제 4개가 실제 픽셀 위에 표시돼요. `python analysis/before_after.py`로 다시 만들어요.
 
@@ -78,11 +78,11 @@ with sync_playwright() as p:
 
 <table>
 <tr>
-<td width="50%"><img src="assets/fig1-bg.png" alt="배경 종류별 대비 부족 검출"><br><sub><b>그림 1</b> 글자 뒤 배경별 대비 부족 검출. 계산된 스타일 검사는 단색 10/10, 그라디언트 2/10, CSS 사진 7/10, &lt;img&gt; 사진 4/10이고 일부는 흰 바탕을 가정해서 우연히 맞은 거예요. axe 방식은 30장 모두 판단을 보류해요.</sub></td>
-<td width="50%"><img src="assets/fig2-false.png" alt="잘못 표시된 깨끗한 페이지"><br><sub><b>그림 2</b> 잘못 표시된 깨끗한 페이지(40장 중). 계산된 스타일 6, z-순서만 5, render-text-audit 0.</sub></td>
+<td width="50%"><img src="assets/fig1-bg.ko.png" alt="배경 종류별 대비 부족 검출"><br><sub><b>그림 1</b> 글자 뒤 배경별 대비 부족 검출. 계산된 스타일 검사는 단색 10/10, 그라디언트 2/10, CSS 사진 7/10, &lt;img&gt; 사진 4/10이고 일부는 흰 바탕을 가정해서 우연히 맞은 거예요. axe 방식은 30장 모두 판단을 보류해요.</sub></td>
+<td width="50%"><img src="assets/fig2-false.ko.png" alt="잘못 표시된 깨끗한 페이지"><br><sub><b>그림 2</b> 잘못 표시된 깨끗한 페이지(40장 중). 계산된 스타일 6, z-순서만 5, render-text-audit 0.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="assets/fig3-time.png" alt="페이지당 감사 시간 중앙값"><br><sub><b>그림 3</b> <code>audit()</code> 시간 중앙값: 페이지당 57~70 ms, 글자 위에 이미지가 있어 스크린샷 두 장이 더 필요하면 105 ms.</sub></td>
+<td width="50%"><img src="assets/fig3-time.ko.png" alt="페이지당 감사 시간 중앙값"><br><sub><b>그림 3</b> <code>audit()</code> 시간 중앙값: 페이지당 57~70 ms, 글자 위에 이미지가 있어 스크린샷 두 장이 더 필요하면 105 ms.</sub></td>
 <td width="50%"><img src="assets/overlay.png" alt="데모 포스터 위 감사 윤곽선"><br><sub><b>그림 4</b> 가상의 데모 포스터(<code>examples/demo_page.py</code>) 위 윤곽선: 심은 문제 4개에 윤곽선 4개.</sub></td>
 </tr>
 </table>

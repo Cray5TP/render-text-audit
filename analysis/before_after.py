@@ -2,6 +2,7 @@
 
   python analysis/before_after.py        (needs playwright + chromium, see README)
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -11,11 +12,15 @@ from pathlib import Path
 import matplotlib
 from PIL import Image, ImageDraw, ImageFont
 
+KO = "--ko" in sys.argv   # python analysis/before_after.py --ko -> before-after.ko.png only
+KO_FONT = "C:/Windows/Fonts/malgun.ttf"   # any Korean TTF; override with env KO_FONT
 W, PAD, PH = 1600, 40, 620  # canvas width, padding, panel image height
 BG, PANEL, FG, DIM = (24, 24, 27), (39, 39, 42), (244, 244, 245), (161, 161, 170)
 
 
 def _font(size, bold=False):
+    if KO:
+        return ImageFont.truetype(os.environ.get("KO_FONT", KO_FONT), size)
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / name), size)
 
@@ -42,13 +47,13 @@ def compose(before, after, cap_before, cap_after, out):
     ph = max(im.height for im in ims) + 24
     canvas = Image.new("RGB", (W, PAD + 70 + ph + 120), BG)
     d = ImageDraw.Draw(canvas)
-    for k, (im, label, cap, col) in enumerate(zip(ims, ("Before", "After"), (cap_before, cap_after),
+    for k, (im, label, cap, col) in enumerate(zip(ims, ("이전", "이후") if KO else ("Before", "After"), (cap_before, cap_after),
                                                   ((239, 120, 70), (52, 211, 153)))):
         x = PAD + k * (pw + PAD)
         d.text((x, PAD), label, font=_font(34, True), fill=col)
         d.rounded_rectangle((x, PAD + 70, x + pw, PAD + 70 + ph), 12, fill=PANEL)
         canvas.paste(im, (x + (pw - im.width) // 2, PAD + 70 + (ph - im.height) // 2))
-        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 62)), font=_font(19), fill=DIM, spacing=6)
+        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 34 if KO else 62)), font=_font(19), fill=DIM, spacing=6)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out)
 
@@ -69,7 +74,7 @@ with sync_playwright() as p:
 r = subprocess.run([sys.executable, "-m", "render_text_audit", str(page), "--size", "960x540", "--png", str(tmp / "after.png")],
                    cwd=ROOT, capture_output=True, text=True)
 compose(Image.open(tmp / "before.png"), Image.open(tmp / "after.png"),
-        "Demo poster as painted: four planted text problems, easy to miss by eye",
-        "Same page after render_text_audit: each finding outlined on the real pixels (exit code 1)",
-        ROOT / "assets" / "before-after.png")
+        "그려진 그대로의 데모 포스터: 심어 둔 글자 문제 네 개, 눈으로는 놓치기 쉬워요" if KO else "Demo poster as painted: four planted text problems, easy to miss by eye",
+        "render_text_audit를 돌린 같은 페이지: 찾은 문제를 실제 픽셀 위에 윤곽선으로 표시 (종료 코드 1)" if KO else "Same page after render_text_audit: each finding outlined on the real pixels (exit code 1)",
+        ROOT / "assets" / ("before-after.ko.png" if KO else "before-after.png"))
 print(r.stdout)

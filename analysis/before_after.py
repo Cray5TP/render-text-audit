@@ -13,14 +13,23 @@ import matplotlib
 from PIL import Image, ImageDraw, ImageFont
 
 KO = "--ko" in sys.argv   # python analysis/before_after.py --ko -> before-after.ko.png only
-KO_FONT = "C:/Windows/Fonts/malgun.ttf"   # any Korean TTF; override with env KO_FONT
+KO_FONT = "C:/Windows/Fonts/NotoSansKR-VF.ttf"   # any Korean TTF; override with env KO_FONT
+
+
+def _ko(size, path=None, bold=False):
+    f = ImageFont.truetype(path or os.environ.get("KO_FONT", KO_FONT), size)
+    try:  # 가변 글꼴은 기본이 Thin이라 굵기를 지정한다
+        f.set_variation_by_name("Bold" if bold else "Medium" if size >= 24 else "Regular")
+    except (OSError, AttributeError):
+        pass  # 가변 글꼴이 아님
+    return f
 W, PAD, PH = 1600, 40, 620  # canvas width, padding, panel image height
 BG, PANEL, FG, DIM = (24, 24, 27), (39, 39, 42), (244, 244, 245), (161, 161, 170)
 
 
 def _font(size, bold=False):
     if KO:
-        return ImageFont.truetype(os.environ.get("KO_FONT", KO_FONT), size)
+        return _ko(size, bold=bold)
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / name), size)
 

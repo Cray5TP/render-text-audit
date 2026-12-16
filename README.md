@@ -28,6 +28,33 @@
 
 <p align="center"><img src="assets/demo.gif" alt="The audit outlines four problems on a fictional night-market poster, one by one" width="88%"></p>
 
+## 🙋 New here?
+
+If you make posters, slides, social-media cards or emails from templates, a headline can end up unreadable in ways you only notice by looking: pale text on a pale photo, text hidden under a sticker, text pushed off the edge, or two lines printed on top of each other. A program that only reads the page's code cannot see this, because the code looks fine. `render-text-audit` opens the page in a real browser, takes screenshots, and checks what was actually painted on screen, then draws outlines around the problems. It is for people who generate many designs automatically and want a robot to look at each one. The headline "160 of 160 caught, 0 false alarms" means: in a test with 160 pages that had a problem planted on purpose, every one was found, and none of the 40 clean pages was wrongly flagged. The note under it is honest: the test pages are easy, so this proves the checks work, not that real-world pages will score perfectly.
+
+### 📖 Words used here
+
+- **Playwright / Chromium / headless**: a tool that controls a real web browser (Chromium) from code, without needing you to watch it.
+- **DOM**: the page's structure as the browser holds it in memory: its text, images and styles, but not the final picture.
+- **DOM-only check / axe-like**: a check that reads the code of the page, not the picture. "axe" is a well-known accessibility checker, and "axe-like" means a small script imitating how it behaves.
+- **Render / painted pixels**: what the browser actually draws on the screen, dot by dot.
+- **Z-order**: which element is drawn on top of which, like stacked paper.
+- **Occluded**: covered. Text is occluded when an image sits on top of it and hides it.
+- **Low contrast / WCAG ratio / 4.5:1**: how different the text colour is from the background colour. WCAG is the accessibility standard; the ratio must be at least 4.5 to 1 for normal text (3 to 1 for large text) to be easy to read.
+- **Clipped**: cut off because it sticks out past the edge of the visible area (the viewport).
+- **Viewport**: the visible area of the page, here the size of the poster or card.
+- **Text overlap / ink band**: two separate lines of text printed over each other; the ink band is the middle part of a text line where the letters actually are.
+- **Glyph**: the shape of one letter as drawn.
+- **Line box / bounding box**: the rectangle around one line of text.
+- **Opacity / transparent PNG**: how see-through something is; a PNG picture whose corners have no colour, so what is behind it shows.
+- **CSS / `background-image` / `<img>`**: the style language of web pages; a picture set as background; a picture placed in the page.
+- **Shadow DOM / iframe / canvas**: web page parts that this tool cannot see into.
+- **False alarm / recall / planted defect**: a clean page wrongly flagged; the share of real problems found; a problem inserted on purpose for testing.
+- **Median / p95 / ms**: the middle time; the time that 95% of pages beat; a thousandth of a second.
+- **Seed**: a number that makes the "random" test pages the same every run.
+- **Exit code**: the small number a command returns at the end; here 1 means something was found.
+- **pip / pytest**: Python's installer and its automatic test runner.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -90,6 +117,8 @@ Set the viewport to the full size of the thing you are auditing: anything outsid
 How it was measured: `python analysis/run_benchmark.py` (raw numbers in `analysis/results.json`), 2026-12-14, Windows, Python 3.12.8, Playwright 1.64.1, Chromium 156. 40 pages per defect type, 40 clean controls, one defect per page plus a clean headline, seeded so the pages are identical on every run. Background kinds for the low-contrast pages: 10 each of solid, gradient, CSS photo and `<img>` photo. Clean controls include tight line stacks, an inline `<mark>`, a transparent PNG above the text, and text near (but inside) the edges. A second pair of 40 pages puts 24px text just on either side of the 4.5:1 limit: 40/40 below it are flagged, 0/40 above it.
 
 The DOM-only baselines are small scripts in `analysis/dom_only.py`, not the real axe-core. "Axe-like" mimics its documented behaviour of not deciding when it sees a background image or gradient.
+
+**How to read the numbers.** Pages caught: higher is better, and 40 of 40 is the goal; the comparison (10 of 40 for the DOM-only check) shows how much a code-only check misses. False alarms on clean pages: the good value is 0, because every false alarm wastes a person's time and teaches them to ignore the robot. Time per page: lower is better; about 70 ms means you can check hundreds of designs in under a minute. The pair of pages just above and below the 4.5:1 limit (40 of 40 flagged below, 0 of 40 above) shows the cut-off is sharp where it should be.
 
 ## ⚙️ How it works
 
